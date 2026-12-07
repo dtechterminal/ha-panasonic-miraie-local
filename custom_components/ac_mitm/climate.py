@@ -169,6 +169,9 @@ class AcMitmClimate(ClimateEntity, CoordinatorEntity[AcMitmCoordinator]):
             "economy_mode": self._ac.get(KEY_ECONOMY) == "on",
             "filter_dust_level": self._ac.get(KEY_FILTER_DUST),
             "filter_cleaning_required": self._ac.get(KEY_FILTER_CLEANING),
+            # last_answer while polls are being missed; status_unchanged_since once the status
+            # has stopped following the unit (health.py)
+            **self.coordinator.health.attributes(),
         }
 
     # -- commands --------------------------------------------------------
