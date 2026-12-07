@@ -56,6 +56,22 @@ Optional feature entities report availability from the device's local state. Fea
 
 Economy uses `acem`; coil cleaning uses `acec`; nanoe uses `acng`. Feature switches send only `on` or `off`. Swing/capacity fields are sent as JSON integers. Commands require device readback, retry lost UDP packets, and tolerate intermediate acknowledgements while settings settle. Failed commands are surfaced to HA instead of being reported as successful optimistically.
 
+Several settings can go as one command with the `ac_mitm.apply` action, so the AC beeps once, for example a whole set of defaults when it turns on:
+
+```yaml
+action: ac_mitm.apply
+target:
+  entity_id: climate.bedroom_panasonic_ac_local
+data:
+  hvac_mode: cool
+  temperature: 24
+  fan_mode: auto
+  vertical_vane: 2      # 0 swings, 1–5 holds a fixed position
+  display: false
+```
+
+Anything left out stays as it is. `hvac_mode: "off"` turns the AC off and takes nothing else; any other mode also turns it on. Powerful, Economy and coil cleaning exclude one another and set the capacity to Auto, as their switches do. A setting the AC wouldn't take is refused before anything is sent.
+
 ## Migrate an earlier installation
 
 Existing `ac_mitm` entries and entity unique IDs remain supported. Reconfigure the integration to move an HTTP bridge entry to native mode while retaining its entity IDs. Update dashboard cards, automations and scripts to use the local climate entity before removing a separate `panasonic_miraie` cloud integration. Existing automations linking the AC to ceiling fans continue to apply if you migrate their references.
