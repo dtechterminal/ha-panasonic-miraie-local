@@ -51,6 +51,7 @@ The integration advises you after a successful local write/readback test. It **d
 - Climate: power, HVAC mode, target temperature, AC fan speed, swing, room temperature.
 - Switches: display, powerful, economy, coil cleaning.
 - Selects: convertible capacity limit, and the vertical and horizontal vane positions (swing, or a fixed position 1–5).
+- Sensor: **Last answer** (diagnostic), when the AC last answered, to the minute. An idle AC's other entities never change, so this heartbeat is what tells an AC that's answering from one that has stopped. It keeps its value while the AC is quiet, so its age says how long.
 
 Optional feature entities report availability from the device's local state. Feature support varies by model. Historical energy statistics, cloud schedules, firmware updates and unsupported model features are not implemented.
 
